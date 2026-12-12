@@ -1,30 +1,31 @@
 # webmcp-agent-skill
 
+[![validate](https://github.com/hadarge/webmcp-agent-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hadarge/webmcp-agent-skill/actions/workflows/validate.yml)
+![Verified on Chrome 157](https://img.shields.io/badge/verified-Chrome%20157%20·%20Dec%202026-3fb950)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
+**Your AI agent can't see WebMCP tools. This one file fixes it.**
+
 An agent skill that teaches an AI agent to **use** the WebMCP tools a web page offers, instead of clicking
-through the page.
+through the page. Most WebMCP skills help you *add* tools to your own site; this one is the other side.
 
-Most WebMCP skills help you *add* tools to your own site. This one is the other side: it lets the agent that
-visits a site find and call the tools that site registered.
+![An agent without the skill gives up; with the skill it finds the page's tools and calls them](assets/demo.gif)
 
-## Why it is needed
-
-[WebMCP](https://developer.chrome.com/docs/ai/webmcp) lets a page register tools (`registerTool`) that AI agents
-can call. Agents without guidance tend to fail on it:
-
-- they look for `navigator.modelContext`, which is undefined in current Chrome (the object is
-  `document.modelContext`), and conclude the page has no tools;
-- they guess methods that do not exist (`listTools`, `callTool`);
-- they pass the tool name or a JSON string to `executeTool`, which wants the tool object and an input object.
-
-With this skill, an agent checks for page tools before clicking, calls them correctly, parses the result, asks
-before tools with side effects, and never fakes a result.
-
-Tested (December 2026, Chrome 157 with WebMCP enabled): Claude Code and Claude in Chrome failed to call a test
-page's tools without the skill and called them 5/5 with it, on a page with no agent hints.
+**Try it:** install the skill, then ask your agent
+*"add 3 notes at https://hadarge.github.io/webmcp-agent-skill/"* ([live demo page](https://hadarge.github.io/webmcp-agent-skill/)).
 
 ## Install
 
-Claude Code (user level, all projects):
+**Claude Code** (one line, as a plugin):
+
+```
+/plugin install webmcp --marketplace hadarge/webmcp-agent-skill
+```
+
+On older Claude Code versions, two steps: `/plugin marketplace add hadarge/webmcp-agent-skill`, then
+`/plugin install webmcp@webmcp-agent-skill`.
+
+**Claude Code** (plain skill file, user level):
 
 ```bash
 mkdir -p ~/.claude/skills/webmcp
@@ -32,16 +33,38 @@ curl -fsSL https://raw.githubusercontent.com/hadarge/webmcp-agent-skill/main/ski
   -o ~/.claude/skills/webmcp/SKILL.md
 ```
 
-Or per project: put `skills/webmcp/SKILL.md` at `.claude/skills/webmcp/SKILL.md` in the repo. Other agents that
-support the `SKILL.md` format: copy the folder into their skills directory.
+**Other agents** that read `SKILL.md` skills: copy `skills/webmcp/` into the agent's skills folder
+(per project, for example `.claude/skills/webmcp/` or `.agents/skills/webmcp/`). Agents without skills support:
+paste the contents of `SKILL.md` into the agent's instructions (`AGENTS.md`, rules file).
 
 Start a new session afterwards; skills load at startup.
 
+## Why it is needed
+
+[WebMCP](https://developer.chrome.com/docs/ai/webmcp) lets a page register tools (`registerTool`) that AI agents
+can call. Agents without guidance fail on it in three ways:
+
+1. They look for `navigator.modelContext`, which is undefined in current Chrome (the object is
+   `document.modelContext`), and conclude the page has no tools.
+2. They guess methods that do not exist (`listTools`, `callTool`).
+3. They pass the tool name or a JSON string to `executeTool`, which wants the tool object and an input object.
+
+With the skill, the agent checks for page tools before clicking, calls them correctly, parses the result, asks
+before tools with side effects, and never fakes a result.
+
+## Compatibility
+
+| Agent | Browser tool | Result |
+|---|---|---|
+| Claude Code | Chrome DevTools MCP | ✓ works (tested Dec 2026) |
+| Claude in Chrome | built in | ✓ works (tested Dec 2026): without the skill it stopped at `navigator.modelContext`; with it, 5/5 calls on a page with no agent hints |
+| Others (Cursor, Codex, Gemini CLI, ...) | any tool that runs JavaScript in the page | untested: [tell us how it went](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=agent-report.md) |
+
 ## Requirements
 
-- A browser tool that can run JavaScript in the page (for example Claude in Chrome or the Chrome DevTools MCP),
-  or the Chrome DevTools Protocol `WebMCP` domain.
-- A browser with WebMCP: Chrome with the site's origin-trial token, or `chrome://flags/#enable-webmcp-testing`.
+- A browser tool that can run JavaScript in the page, or the Chrome DevTools Protocol `WebMCP` domain.
+- A browser with WebMCP: Chrome 149 or later, on a site with a WebMCP origin-trial token (like the demo page), or
+  with `chrome://flags/#enable-webmcp-testing` turned on.
 
 ## What the skill covers
 
@@ -51,7 +74,12 @@ Start a new session afterwards; skills load at startup.
 - From outside the page: CDP `WebMCP.enable`, `toolsAdded`, `invokeTool`, `toolResponded`.
 - Safety: confirm before tools that send data, buy, delete or change settings; never fake a tool result.
 
-WebMCP is an early, changing proposal (Chrome origin trial). Issues and pull requests welcome when the API moves.
+## Status
+
+WebMCP is an early proposal (Chrome origin trial until March 2027) and the API still changes. The skill states the
+browser version it was verified on; see [CHANGELOG.md](CHANGELOG.md). API moved? Open an
+[issue](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=api-changed.md) or a pull request
+([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## License
 
