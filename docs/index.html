@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="origin-trial" content="AhhVW3PpgFhmqES7k/7ZZB8ejQdhP4NimW0yDtsfeIbyZS+O1QgMzgiZAtpq7P6e4LomSk328d7gK0OLwcgx4A4AAABReyJvcmlnaW4iOiJodHRwczovL2hhZGFyZ2UuZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9">
+<title>WebMCP agent skill: live demo page</title>
+<meta name="description" content="A page that offers WebMCP tools. Ask your AI agent to use them.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mut:#8b949e;--ok:#3fb950;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 60px}h1{font-size:26px;margin:0 0 6px}p{margin:6px 0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.card h2{font-size:15px;margin:0 0 10px;letter-spacing:.02em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+code{background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font:13px ui-monospace,Menlo,monospace;margin:8px 0}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}.on{background:#12361c;color:var(--ok)}.off{background:#3d1416;color:var(--bad)}
+ul.tools{list-style:none;padding:0;margin:0}ul.tools li{padding:6px 0;border-top:1px solid var(--line)}ul.tools li:first-child{border-top:0}
+#notes{margin:0;padding-left:20px}#notes li{padding:3px 0;animation:in .4s ease}
+#log{font:12.5px ui-monospace,Menlo,monospace;max-height:260px;overflow:auto;margin:0;padding:0;list-style:none}
+#log li{padding:4px 0;border-top:1px dashed var(--line);animation:in .4s ease}#log li:first-child{border-top:0}
+@keyframes in{from{background:#1f6feb33}to{background:transparent}}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}input,select,textarea{width:100%;background:#0b0f14;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+button{margin-top:10px;background:#238636;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+#shown{margin-top:10px;font-weight:600;color:var(--acc)}a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>WebMCP demo page</h1>
+<p class="mut">This page offers tools to AI agents through <a href="https://developer.chrome.com/docs/ai/webmcp">WebMCP</a>. Nothing is sent or saved: everything stays in this tab.</p>
+<p class="mut">Companion to <a href="https://github.com/hadarge/webmcp-agent-skill">webmcp-agent-skill</a>. Try: <em>"add 3 notes at hadarge.github.io/webmcp-agent-skill"</em>.</p>
+
+<div class="card"><h2>Status</h2><p>WebMCP in this browser: <span id="status" class="pill off">checking</span></p><p id="statusText" class="mut"></p></div>
+
+<div class="grid">
+  <div class="card"><h2>Tools this page offers</h2>
+    <ul class="tools">
+      <li><code>add_note</code> adds a note to the list below</li>
+      <li><code>echo</code> returns your message</li>
+      <li><code>get_page_time</code> returns this page's clock</li>
+      <li><code>send_test_message</code> fills and submits the form (declarative)</li>
+    </ul>
+  </div>
+  <div class="card"><h2>Notes added by an agent</h2><p id="noteCount" class="mut">No notes yet.</p><ol id="notes"></ol></div>
+</div>
+
+<div class="grid">
+  <div class="card"><h2>Form tool</h2>
+    <form id="msgform" toolname="send_test_message" tooldescription="Shows a short test message on this page, signed with a name. Nothing is sent or saved." toolautosubmit>
+      <label for="f-name">Your name</label><input id="f-name" name="name" required>
+      <label for="f-mood">Kind of message</label>
+      <select id="f-mood" name="mood" toolparamdescription="How the message should be framed."><option value="hello">Hello</option><option value="thanks">Thanks</option><option value="test">Test</option></select>
+      <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="2" required></textarea>
+      <button type="submit">Show message</button>
+    </form>
+    <p id="shown"></p>
+  </div>
+  <div class="card"><h2>Agent calls (live)</h2><ul id="log"><li class="mut">Waiting for an agent.</li></ul></div>
+</div>
+
+<div class="card"><h2>Check it yourself</h2>
+<p class="mut">Paste in this page's DevTools console:</p>
+<pre>const mc = document.modelContext;
+const tools = await mc.getTools();
+const addNote = tools.find(t =&gt; t.name === 'add_note');
+JSON.parse(await mc.executeTool(addNote, { note: 'Hello from the console' })).content[0].text</pre>
+<p class="mut">No WebMCP? Use Chrome 149 or later. This page carries an origin-trial token; otherwise turn on <code>chrome://flags/#enable-webmcp-testing</code>.</p>
+</div>
+</main>
+<script>
+(function(){
+  var logEl=document.getElementById('log'), notesEl=document.getElementById('notes'), first=true;
+  function log(t){ if(first){logEl.innerHTML='';first=false;} var li=document.createElement('li'); li.textContent=new Date().toLocaleTimeString()+'  '+t; logEl.prepend(li); }
+  function text(t){ return { content:[{ type:'text', text:t }] }; }
+  var mc=document.modelContext||navigator.modelContext, st=document.getElementById('status'), stt=document.getElementById('statusText');
+  if(!mc){ st.textContent='not available'; stt.textContent='This browser does not expose document.modelContext.'; return; }
+  var tools=[
+    { name:'add_note', description:'Adds a short note to the "Notes added by an agent" list on this page. Notes stay in this tab only.',
+      inputSchema:{ type:'object', properties:{ note:{ type:'string', description:'The note text, up to 200 characters.' } }, required:['note'] },
+      execute:function(i){ var n=String(i&&i.note||'').slice(0,200); if(!n) return text('Nothing added: note is empty.');
+        var li=document.createElement('li'); li.textContent=n; notesEl.appendChild(li);
+        var c=notesEl.children.length; document.getElementById('noteCount').textContent=c+' note(s).';
+        log('add_note("'+n+'")'); return text('Added. The page now shows '+c+' note(s).'); } },
+    { name:'echo', description:'Returns the message you send. Use it to test that tool calls reach this page.',
+      inputSchema:{ type:'object', properties:{ message:{ type:'string', description:'Any text.' } }, required:['message'] },
+      execute:function(i){ log('echo("'+(i&&i.message)+'")'); return text('Echo: '+(i&&i.message)); } },
+    { name:'get_page_time', description:'Returns the current date and time according to this page.',
+      inputSchema:{ type:'object', properties:{} },
+      execute:function(){ var t=new Date().toString(); log('get_page_time()'); return text(t); } }
+  ];
+  Promise.all(tools.map(function(t){ return mc.registerTool(t); })).then(function(){
+    st.textContent='on'; st.className='pill on'; stt.textContent='4 tools registered (3 script tools + 1 form tool). Ask your agent to use them.';
+  }).catch(function(e){ st.textContent='error'; stt.textContent=String(e); });
+  document.getElementById('msgform').addEventListener('submit',function(e){
+    e.preventDefault(); var f=new FormData(e.target);
+    var line=({hello:'Hello',thanks:'Thanks',test:'Test'}[f.get('mood')]||'Hello')+' from '+f.get('name')+': '+f.get('message');
+    document.getElementById('shown').textContent=line; log((e.agentInvoked?'agent':'person')+' submitted send_test_message');
+    if(e.agentInvoked&&e.respondWith) e.respondWith(Promise.resolve('Shown on the page: '+line));
+  });
+})();
+</script>
+</body>
+</html>

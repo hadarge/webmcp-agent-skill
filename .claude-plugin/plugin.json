@@ -1,0 +1,10 @@
+{
+  "name": "webmcp",
+  "version": "0.1.0",
+  "description": "Use the WebMCP tools a web page offers (document.modelContext) instead of clicking.",
+  "author": { "name": "hadarge", "url": "https://github.com/hadarge" },
+  "homepage": "https://github.com/hadarge/webmcp-agent-skill",
+  "repository": "https://github.com/hadarge/webmcp-agent-skill",
+  "license": "MIT",
+  "keywords": ["webmcp", "browser", "agents", "chrome", "skill"]
+}
