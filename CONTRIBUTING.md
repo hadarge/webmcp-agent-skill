@@ -3,7 +3,7 @@
 The WebMCP API is an early proposal and still changes. The most useful contributions:
 
 1. **API changes.** If a Chrome version renames or changes something, open an "WebMCP API changed" issue, or send a
-   pull request that updates `skills/webmcp/SKILL.md`, the "Verified on" line in the README and `CHANGELOG.md`.
+   pull request that updates `plugin/skills/webmcp/SKILL.md`, the "Verified on" line in the README and `CHANGELOG.md`.
 2. **Agent results.** Tried the skill with another agent? Open an "Agent result" issue so the compatibility table
    stays honest.
 3. **Install paths** for more agents (README).

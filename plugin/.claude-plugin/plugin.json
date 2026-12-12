@@ -15,6 +15,5 @@
     "agents",
     "chrome",
     "skill"
-  ],
-  "icon": ".claude-plugin/icon.png"
+  ]
 }

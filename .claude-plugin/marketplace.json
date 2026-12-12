@@ -1,14 +1,22 @@
 {
   "name": "webmcp-agent-skill",
   "description": "Agent skill: use the WebMCP tools a web page offers instead of clicking.",
-  "owner": { "name": "hadarge", "url": "https://github.com/hadarge" },
+  "owner": {
+    "name": "hadarge",
+    "url": "https://github.com/hadarge"
+  },
   "plugins": [
     {
       "name": "webmcp",
-      "source": "./",
+      "source": "./plugin",
       "description": "Find and call WebMCP page tools (document.modelContext) before clicking; confirm side effects; never fake results.",
       "category": "browser",
-      "tags": ["webmcp", "browser", "agents", "chrome"]
+      "tags": [
+        "webmcp",
+        "browser",
+        "agents",
+        "chrome"
+      ]
     }
   ]
 }

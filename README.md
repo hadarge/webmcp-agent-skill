@@ -29,11 +29,11 @@ On older Claude Code versions, two steps: `/plugin marketplace add hadarge/webmc
 
 ```bash
 mkdir -p ~/.claude/skills/webmcp
-curl -fsSL https://raw.githubusercontent.com/hadarge/webmcp-agent-skill/main/skills/webmcp/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/hadarge/webmcp-agent-skill/main/plugin/skills/webmcp/SKILL.md \
   -o ~/.claude/skills/webmcp/SKILL.md
 ```
 
-**Other agents** that read `SKILL.md` skills: copy `skills/webmcp/` into the agent's skills folder
+**Other agents** that read `SKILL.md` skills: copy `plugin/skills/webmcp/` into the agent's skills folder
 (per project, for example `.claude/skills/webmcp/` or `.agents/skills/webmcp/`). Agents without skills support:
 paste the contents of `SKILL.md` into the agent's instructions (`AGENTS.md`, rules file).
 
