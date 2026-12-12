@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-12)
+
+- Root `plugin/plugin.json` (Agent Plugins 1.0.0 schema), so the plugin installs in GitHub Copilot CLI and other
+  Agent Plugins clients, not only Claude Code.
+
 ## 0.1.0 (2026-12-12)
 
 - First release. Verified on Chrome 157 (WebMCP origin trial and `#enable-webmcp-testing`) with Claude Code

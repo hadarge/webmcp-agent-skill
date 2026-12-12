@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "webmcp",
+  "version": "0.1.1",
+  "description": "Teaches coding agents to use the WebMCP tools a web page registers on document.modelContext (discover with getTools, call with executeTool) instead of clicking through the page.",
+  "author": {
+    "name": "hadarge",
+    "url": "https://github.com/hadarge"
+  },
+  "homepage": "https://hadarge.github.io/webmcp-agent-skill/",
+  "repository": "https://github.com/hadarge/webmcp-agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "webmcp",
+    "browser",
+    "agents",
+    "chrome",
+    "skill"
+  ]
+}
