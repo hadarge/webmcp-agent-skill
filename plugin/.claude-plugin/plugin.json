@@ -15,5 +15,9 @@
     "agents",
     "chrome",
     "skill"
-  ]
+  ],
+  "displayName": "WebMCP Agent Skill",
+  "supportUrl": "https://github.com/hadarge/webmcp-agent-skill/issues",
+  "documentationUrl": "https://github.com/hadarge/webmcp-agent-skill#readme",
+  "privacyPolicyUrl": "https://github.com/hadarge/webmcp-agent-skill/blob/main/PRIVACY.md"
 }
