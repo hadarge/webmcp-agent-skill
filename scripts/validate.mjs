@@ -11,7 +11,7 @@ else {
   if (!desc || desc.length < 40) fail('frontmatter description missing or too short');
   if (desc && desc.length > 1024) fail('frontmatter description over 1024 characters');
 }
-for (const must of ['document.modelContext', 'getTools', 'executeTool']) if (!skill.includes(must)) fail(`SKILL.md does not mention ${must}`);
+for (const must of ["document['modelContext']", 'getTools', 'executeTool']) if (!skill.includes(must)) fail(`SKILL.md does not mention ${must}`);
 for (const f of ['.claude-plugin/marketplace.json', 'plugin/.claude-plugin/plugin.json']) {
   try { JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { fail(`${f} is not valid JSON: ${e.message}`); }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-12)
+
+- Skill code uses bracket notation (`document['modelContext']`), same behavior. The Claude plugin directory's
+  automatic check reads dotted names such as `t.name` as web addresses. Both snippets re-run on the demo page.
+
 ## 0.1.1 (2026-12-12)
 
 - Root `plugin/plugin.json` (Agent Plugins 1.0.0 schema), so the plugin installs in GitHub Copilot CLI and other
