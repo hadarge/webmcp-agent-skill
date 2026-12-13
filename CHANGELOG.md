@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fix: a tool that returns plain text (for example `Added 1 item to the cart.`) was reported as
+  `error: Unexpected token ...` after it had run. The text is now returned as the result. Tested on Chrome 158 with
+  native WebMCP.
+
 ## 0.1.5 (2026-12-13)
 
 - One-command OpenClaw install: `openclaw plugins install git:hadarge/webmcp-agent-skill`. The repository root is
