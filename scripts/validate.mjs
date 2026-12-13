@@ -18,4 +18,13 @@ for (const f of ['.claude-plugin/marketplace.json', 'plugin/.claude-plugin/plugi
 const mk = JSON.parse(fs.readFileSync('.claude-plugin/marketplace.json', 'utf8'));
 const pj = JSON.parse(fs.readFileSync('plugin/.claude-plugin/plugin.json', 'utf8'));
 if (mk.plugins?.[0]?.name !== pj.name) fail('marketplace entry name and plugin.json name differ');
+// OpenClaw plugin (repo root): manifest, entry and skill path, and one version everywhere.
+const ocm = JSON.parse(fs.readFileSync('openclaw.plugin.json', 'utf8'));
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+if (ocm.id !== pj.name) fail('openclaw.plugin.json id and plugin.json name differ');
+for (const dir of ocm.skills || []) if (!fs.existsSync(`${dir}/webmcp/SKILL.md`)) fail(`openclaw.plugin.json skills path ${dir} has no webmcp/SKILL.md`);
+for (const entry of pkg.openclaw?.extensions || []) if (!fs.existsSync(entry)) fail(`package.json openclaw entry ${entry} is missing`);
+const agentPj = JSON.parse(fs.readFileSync('plugin/plugin.json', 'utf8'));
+const versions = { 'plugin/.claude-plugin/plugin.json': pj.version, 'plugin/plugin.json': agentPj.version, 'package.json': pkg.version };
+if (new Set(Object.values(versions)).size !== 1) fail('versions differ: ' + JSON.stringify(versions));
 if (!process.exitCode) console.log('OK: skill and plugin files are valid');

@@ -1,0 +1,11 @@
+{
+  "name": "webmcp-agent-skill",
+  "version": "0.1.5",
+  "private": true,
+  "description": "OpenClaw plugin entry for the webmcp skill. The skill itself is plugin/skills/webmcp/SKILL.md.",
+  "license": "MIT",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./openclaw/index.js"]
+  }
+}

@@ -33,7 +33,19 @@ curl -fsSL https://raw.githubusercontent.com/hadarge/webmcp-agent-skill/main/plu
   -o ~/.claude/skills/webmcp/SKILL.md
 ```
 
-**OpenClaw** (install the folder, then add one line to the workspace `AGENTS.md`):
+**OpenClaw** (one command, as a plugin):
+
+```
+openclaw plugins install git:hadarge/webmcp-agent-skill
+```
+
+Answer `y` when OpenClaw asks to install a source from outside ClawHub (or add `--force`). The plugin brings the
+skill and adds one line to the agent's `AGENTS.md` context (in memory; the file is not changed): load the `webmcp`
+skill before working on a web page. OpenClaw loads a skill only when the model searches for one, and a model does
+not search before a task that looks easy, like adding notes on a page. In our test the skill alone was used 0 of 5
+times; with the line, 5 of 5.
+
+Without the plugin, install the skill folder and add the line yourself:
 
 ```bash
 git clone --depth 1 https://github.com/hadarge/webmcp-agent-skill.git /tmp/webmcp-agent-skill
@@ -41,11 +53,6 @@ openclaw skills install /tmp/webmcp-agent-skill/plugin/skills/webmcp
 printf '\n## Websites\nBefore doing anything on a web page in the browser, load the `webmcp` skill (skills_read) and follow it.\n' >> ~/.openclaw/workspace/AGENTS.md
 openclaw gateway restart
 ```
-
-The `AGENTS.md` line is needed: OpenClaw loads a skill only when the model searches for one, and a model does not
-search before a task that looks easy, like adding notes on a page. In our test the skill alone was used 0 of 5
-times; with the line, 5 of 5. (`openclaw skills install git:...` does not work here: it wants `SKILL.md` at the
-repository root.) With several agents, use that agent's workspace instead of `~/.openclaw/workspace`.
 
 **Other agents** that read `SKILL.md` skills: copy `plugin/skills/webmcp/` into the agent's skills folder
 (per project, for example `.claude/skills/webmcp/` or `.agents/skills/webmcp/`). Agents without skills support:
@@ -72,7 +79,7 @@ before tools with side effects, and never fakes a result.
 |---|---|---|
 | Claude Code | Chrome DevTools MCP | ✓ works (tested Dec 2026) |
 | Claude in Chrome | built in | ✓ works (tested Dec 2026): without the skill it stopped at `navigator.modelContext`; with it, 5/5 calls on a page with no agent hints |
-| OpenClaw | built in (managed Chromium) | ✓ works with the `AGENTS.md` line (tested Dec 2026, OpenClaw 2026.12.10, Claude Sonnet 5.5): 5/5 tool calls and 6 to 9 steps per task, against 0/5 and 11 to 38 steps without it |
+| OpenClaw | built in (managed Chromium) | ✓ works when installed as the plugin, or with the `AGENTS.md` line (tested Dec 2026, OpenClaw 2026.12.10, Claude Sonnet 5.5): 5/5 tool calls and 6 to 9 steps per task, against 0/5 and 11 to 38 steps without it |
 | Others (Cursor, Codex, Gemini CLI, ...) | any tool that runs JavaScript in the page | untested: [tell us how it went](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=agent-report.md) |
 
 ## Requirements

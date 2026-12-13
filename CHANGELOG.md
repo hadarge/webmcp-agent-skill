@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.5 (2026-12-13)
+
+- One-command OpenClaw install: `openclaw plugins install git:hadarge/webmcp-agent-skill`. The repository root is
+  now also an OpenClaw plugin (`openclaw.plugin.json`, `package.json`, `openclaw/index.js`, no dependencies). It
+  loads the same skill from `plugin/skills/` and adds the `AGENTS.md` line from 0.1.4 to the agent's context in
+  memory, so no file needs editing. Verified on fresh OpenClaw 2026.12.10 installs: plugin enabled, skill ready,
+  and the prompt's `AGENTS.md` section byte-for-byte identical to the manual setup that scored 5/5.
+- The Claude Code plugin (`plugin/`) and the skill are unchanged. The validator also checks the OpenClaw files and
+  that all versions match.
+
 ## 0.1.4 (2026-12-13)
 
 - OpenClaw install instructions in the README (install the skill folder, plus one line in the workspace

@@ -1,0 +1,8 @@
+{
+  "id": "webmcp",
+  "name": "WebMCP",
+  "description": "Use the WebMCP tools a web page offers instead of clicking: find them on the page's modelContext object and call them.",
+  "skills": ["plugin/skills"],
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}
