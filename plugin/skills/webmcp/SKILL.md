@@ -47,7 +47,8 @@ for (const mc of new Set([document['modelContext'], navigator['modelContext']]['
   for (const shape of shapes) {
     try {
       const raw = await shape();
-      const out = typeof raw === 'string' ? JSON['parse'](raw) : raw;
+      let out = raw;
+      if (typeof raw === 'string') try { out = JSON['parse'](raw); } catch {} // plain text is a valid result
       result = out?.['content']?.[0]?.['text'] ?? out;
       break;
     } catch (e) {
@@ -64,7 +65,8 @@ result
   JSON string, following the tool's `inputSchema` (field names exactly). The two fallbacks are only for older
   polyfills, which reject the call with exactly those messages before running the tool. Any other error means
   the tool ran and failed: report it and do not call again.
-- The result is usually a JSON string: parse it and read the `text` of the first `content` item.
+- The result is usually a string: JSON or plain text. If it parses as JSON with a `content` list, read the `text` of the
+  first item. If it doesn't parse, the text itself is the result, not an error.
 - There is no `callTool()` in the spec.
 - Form tools (declarative) fill and submit the visible form; that is expected.
 
