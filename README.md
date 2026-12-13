@@ -92,7 +92,7 @@ before tools with side effects, and never fakes a result.
 
 - Discovery: `getTools()` on `document.modelContext` and `navigator.modelContext` (both are checked).
 - MCP-B polyfill (`@mcp-b/global`) sites: tested on every major, v1 to v7, with and without native WebMCP.
-- Calling: `executeTool(toolObject, inputObject)` and parsing the JSON result (`content[0].text`).
+- Calling: `executeTool(toolObject, inputObject)` and reading the result (JSON `content[0].text`, or plain text).
 - Declarative (form) tools: the visible form fills and submits.
 - From outside the page: CDP `WebMCP.enable`, `toolsAdded`, `invokeTool`, `toolResponded`.
 - Safety: confirm before tools that send data, buy, delete or change settings; never fake a tool result.
@@ -103,6 +103,13 @@ WebMCP is an early proposal (Chrome origin trial until March 2027) and the API s
 browser version it was verified on; see [CHANGELOG.md](CHANGELOG.md). API moved? Open an
 [issue](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=api-changed.md) or a pull request
 ([CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Contributors
+
+<a href="https://github.com/hadarge"><img src="https://github.com/hadarge.png?size=100" width="50" height="50" alt="hadarge" title="Hadar Geva"></a>
+<a href="https://github.com/apurvkhare"><img src="https://github.com/apurvkhare.png?size=100" width="50" height="50" alt="apurvkhare" title="Apurv Khare"></a>
+
+Thank you! See [CONTRIBUTORS.md](CONTRIBUTORS.md) for who did what, and [CONTRIBUTING.md](CONTRIBUTING.md) to join.
 
 ## License
 
