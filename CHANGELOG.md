@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 (2026-12-13)
+
+- OpenClaw install instructions in the README (install the skill folder, plus one line in the workspace
+  `AGENTS.md`). Tested in OpenClaw 2026.12.10 with Claude Sonnet 5.5 on a page with no agent hints: 5/5 tool calls
+  with the line, 0/5 without it (OpenClaw only loads skills the model searches for). The skill itself is unchanged.
+
 ## 0.1.3 (2026-12-13)
 
 - Works on sites that use the MCP-B polyfill (`@mcp-b/global`), every major from v1 to v7: the skill checks the
