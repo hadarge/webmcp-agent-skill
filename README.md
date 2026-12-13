@@ -43,7 +43,7 @@ Answer `y` when OpenClaw asks to install a source from outside ClawHub (or add `
 skill and adds one line to the agent's `AGENTS.md` context (in memory; the file is not changed): load the `webmcp`
 skill before working on a web page. OpenClaw loads a skill only when the model searches for one, and a model does
 not search before a task that looks easy, like adding notes on a page. In our test the skill alone was used 0 of 5
-times; with the line, 5 of 5.
+times; with the line, 5 of 5. The one-command plugin install was then tested the same way: 5 of 5.
 
 Without the plugin, install the skill folder and add the line yourself:
 
@@ -79,7 +79,7 @@ before tools with side effects, and never fakes a result.
 |---|---|---|
 | Claude Code | Chrome DevTools MCP | ✓ works (tested Dec 2026) |
 | Claude in Chrome | built in | ✓ works (tested Dec 2026): without the skill it stopped at `navigator.modelContext`; with it, 5/5 calls on a page with no agent hints |
-| OpenClaw | built in (managed Chromium) | ✓ works when installed as the plugin, or with the `AGENTS.md` line (tested Dec 2026, OpenClaw 2026.12.10, Claude Sonnet 5.5): 5/5 tool calls and 6 to 9 steps per task, against 0/5 and 11 to 38 steps without it |
+| OpenClaw | built in (managed Chromium) | ✓ works with the one-command plugin install (5/5) or the `AGENTS.md` line (tested Dec 2026, OpenClaw 2026.12.10, Claude Sonnet 5.5): 5/5 tool calls and 6 to 9 steps per task, against 0/5 and 11 to 38 steps without it |
 | Others (Cursor, Codex, Gemini CLI, ...) | any tool that runs JavaScript in the page | untested: [tell us how it went](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=agent-report.md) |
 
 ## Requirements
