@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 (2026-12-13)
+
+- Works on sites that use the MCP-B polyfill (`@mcp-b/global`), every major from v1 to v7: the skill checks the
+  tools on both `document` and `navigator`, uses `listTools()` where `getTools()` is missing, and falls back to the
+  older call shapes only when an old polyfill rejects the call (exact messages), so a tool never runs twice.
+  Tested on Chrome 159 with and without native WebMCP (16/16, plus a failing tool that runs exactly once), and on the
+  demo page with native WebMCP.
+
 ## 0.1.2 (2026-12-12)
 
 - Skill code uses bracket notation (`document['modelContext']`), same behavior. The Claude plugin directory's

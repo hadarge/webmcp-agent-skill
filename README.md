@@ -68,7 +68,8 @@ before tools with side effects, and never fakes a result.
 
 ## What the skill covers
 
-- Discovery: `document.modelContext.getTools()` (falls back to `navigator.modelContext`).
+- Discovery: `getTools()` on `document.modelContext` and `navigator.modelContext` (both are checked).
+- MCP-B polyfill (`@mcp-b/global`) sites: tested on every major, v1 to v7, with and without native WebMCP.
 - Calling: `executeTool(toolObject, inputObject)` and parsing the JSON result (`content[0].text`).
 - Declarative (form) tools: the visible form fills and submits.
 - From outside the page: CDP `WebMCP.enable`, `toolsAdded`, `invokeTool`, `toolResponded`.
