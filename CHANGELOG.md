@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 (2026-12-14)
 
 - Fix: a tool that returns plain text (for example `Added 1 item to the cart.`) was reported as
   `error: Unexpected token ...` after it had run. The text is now returned as the result. Tested on Chrome 158 with
-  native WebMCP.
+  native WebMCP. Thanks @apurvkhare ([#1](https://github.com/hadarge/webmcp-agent-skill/pull/1)), the first outside
+  contribution.
+- README: Contributors section and `CONTRIBUTORS.md`.
 
 ## 0.1.5 (2026-12-13)
 
