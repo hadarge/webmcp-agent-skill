@@ -3,6 +3,7 @@
 [![validate](https://github.com/hadarge/webmcp-agent-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hadarge/webmcp-agent-skill/actions/workflows/validate.yml)
 ![Verified on Chrome 157](https://img.shields.io/badge/verified-Chrome%20157%20·%20Dec%202026-3fb950)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+[![GitHub stars](https://img.shields.io/github/stars/hadarge/webmcp-agent-skill?style=social)](https://github.com/hadarge/webmcp-agent-skill/stargazers)
 
 **Your AI agent can't see WebMCP tools. This one file fixes it.**
 
@@ -13,6 +14,8 @@ through the page. Most WebMCP skills help you *add* tools to your own site; this
 
 **Try it:** install the skill, then ask your agent
 *"add 3 notes at https://hadarge.github.io/webmcp-agent-skill/"* ([live demo page](https://hadarge.github.io/webmcp-agent-skill/)).
+
+If it worked for your agent, a ⭐ helps other people find it.
 
 ## Install
 
@@ -109,7 +112,7 @@ browser version it was verified on; see [CHANGELOG.md](CHANGELOG.md). API moved?
 <a href="https://github.com/hadarge"><img src="https://github.com/hadarge.png?size=100" width="50" height="50" alt="hadarge" title="Hadar Geva"></a>
 <a href="https://github.com/apurvkhare"><img src="https://github.com/apurvkhare.png?size=100" width="50" height="50" alt="apurvkhare" title="Apurv Khare"></a>
 
-Thank you! See [CONTRIBUTORS.md](CONTRIBUTORS.md) for who did what, and [CONTRIBUTING.md](CONTRIBUTING.md) to join.
+Thank you! Using the skill? A ⭐ is the easiest way to help. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for who did what, and [CONTRIBUTING.md](CONTRIBUTING.md) to join.
 
 ## License
 
