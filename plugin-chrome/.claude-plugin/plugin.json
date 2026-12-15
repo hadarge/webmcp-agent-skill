@@ -1,0 +1,13 @@
+{
+  "name": "webmcp-chrome",
+  "version": "0.2.0",
+  "description": "The webmcp skill plus a browser: Chrome DevTools MCP, which opens its own Chrome with WebMCP turned on. For agents without a browser of their own.",
+  "author": {
+    "name": "hadarge",
+    "url": "https://github.com/hadarge"
+  },
+  "homepage": "https://github.com/hadarge/webmcp-agent-skill",
+  "repository": "https://github.com/hadarge/webmcp-agent-skill",
+  "license": "MIT",
+  "keywords": ["webmcp", "browser", "agents", "chrome", "skill", "mcp"]
+}

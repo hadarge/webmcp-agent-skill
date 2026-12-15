@@ -17,6 +17,19 @@
         "agents",
         "chrome"
       ]
+    },
+    {
+      "name": "webmcp-chrome",
+      "source": "./plugin-chrome",
+      "description": "The webmcp skill plus Chrome DevTools MCP, launched with WebMCP turned on. For CLI agents without a browser.",
+      "category": "browser",
+      "tags": [
+        "webmcp",
+        "browser",
+        "agents",
+        "chrome",
+        "mcp"
+      ]
     }
   ]
 }
