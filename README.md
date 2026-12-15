@@ -68,7 +68,7 @@ neither the browser nor the skill.
 Skill (in `~/.agents/skills`) plus browser (in `~/.cursor/mcp.json`; an existing `chrome-devtools` entry is kept):
 
 ```
-npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
+npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--categoryExperimentalWebmcp","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
 ```
 
 Headless (`cursor-agent -p`): add `--force --approve-mcps`, or the browser calls are denied.
@@ -114,7 +114,7 @@ before tools with side effects, and never fakes a result.
 | <img src="assets/agents/claude.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;Code | one line | ✓ 3/3 tool calls, 5 steps per task (`webmcp-chrome`, 2.1.346, Dec 2026) |
 | <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | one line | ✓ 5/5 tool calls on a page with no agent hints; without the skill it stopped at `navigator.modelContext` (Dec 2026) |
 | <img src="assets/agents/githubcopilot.svg" width="18" height="18" alt="" align="absmiddle"> | GitHub&nbsp;Copilot&nbsp;CLI | one line | ✓ 3/3 tool calls, 5 to 9 steps (1.0.126, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
-| <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="absmiddle"> | Gemini&nbsp;CLI | one line | ✓ 3/3 tool calls, 5 to 7 steps (0.73.0, gemini-3.5-flash-lite, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
+| <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="absmiddle"> | Gemini&nbsp;CLI | one line | ✓ 3/3 tool calls through Chrome DevTools MCP's WebMCP tools, about 21 s (0.73.0, gemini-3.5-flash-lite, v0.2.1). Earlier: 5/5 with the skill, 0/5 without |
 | 🦞 | OpenClaw | [see&nbsp;details](COMPATIBILITY.md#openclaw) | ✓ 5/5 (2026.12.10); the install needs a new flag since 2026.12.11 |
 | | Codex&nbsp;CLI | [see&nbsp;details](COMPATIBILITY.md#codex-cli) | ✓ 3/3 with an `AGENTS.md` line and a tool-approval setting |
 | <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="absmiddle"> | Cursor&nbsp;CLI | one line | ✓ 3/3 tool calls, 6 steps (2026.12.14, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |

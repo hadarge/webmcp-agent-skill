@@ -12,6 +12,16 @@ Both blocks below are async functions. Pass them as-is to a browser tool that ru
 tool runs an expression instead, call it: `(async () => { ... })()`. The bracket notation
 (`document['modelContext']`) is on purpose; it is the same as dot access.
 
+## If your browser tools list WebMCP tools
+
+Chrome DevTools MCP started with `--categoryExperimentalWebmcp` (the `webmcp-chrome` plugin and the Gemini extension
+do this) has its own WebMCP tools. After a navigation its result ends with a `WebMCP tools` section; `list_webmcp_tools`
+(`pageId`) lists them, and `execute_webmcp_tool` calls one: `pageId`, `toolName`, and `input` as a JSON **string**
+matching the tool's `inputSchema`, for example `"{\"note\":\"buy milk\"}"`. Use these when you have them. If they
+show no tools, run the check below once anyway: it also finds tools from older polyfills on `navigator.modelContext`.
+If a call is rejected (for example an extra argument the tool does not accept), fix that call and send it again;
+do not repeat calls that already succeeded, or the action happens twice.
+
 ## Check first, before clicking
 
 Run this in the page as soon as it has loaded, before any snapshot, fill or click, even when the page looks like a

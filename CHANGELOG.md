@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1 (2026-12-15)
+
+Use Chrome DevTools MCP's own WebMCP tools.
+
+- `webmcp-chrome` plugin, Gemini extension and the Cursor and OpenCode install lines start Chrome DevTools MCP with
+  `--categoryExperimentalWebmcp`. It then lists the page's WebMCP tools after every navigation and adds
+  `list_webmcp_tools` and `execute_webmcp_tool` (input as a JSON string). Needs Chrome 150+ with WebMCP on, which
+  these configs already turn on.
+- Skill: new first section. Use those tools when the browser offers them; if they show none, still run the in-page
+  check once (it also finds older `navigator.modelContext` polyfills). After a rejected call, resend only that call,
+  never ones that already worked, so nothing is added twice.
+- Proof (local install of this version): Gemini CLI 3/3 through `execute_webmcp_tool`, 0 clicks, no duplicates;
+  Cursor CLI 2/2 (the third run hit the account's usage limit). The in-page script path is unchanged.
+- The validator requires the flag in both MCP configs.
+
 ## 0.2.0 (2026-12-15)
 
 One line to install in each agent we tested, and a browser for agents that have none.

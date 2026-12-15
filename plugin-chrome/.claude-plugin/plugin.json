@@ -1,6 +1,6 @@
 {
   "name": "webmcp-chrome",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The webmcp skill plus a browser: Chrome DevTools MCP, which opens its own Chrome with WebMCP turned on. For agents without a browser of their own.",
   "author": {
     "name": "hadarge",

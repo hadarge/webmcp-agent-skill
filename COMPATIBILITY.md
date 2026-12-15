@@ -22,11 +22,11 @@ skill version).
 | <img src="assets/agents/claude.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;Code | no | yes | ✓ | 3/3 (v0.2) |
 | <img src="assets/agents/googlechrome.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | no | yes | ✓ (same line as Claude Code) | 5/5 (v0.1) |
 | <img src="assets/agents/githubcopilot.svg" width="16" height="16" alt="" align="absmiddle"> | GitHub&nbsp;Copilot&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2) |
-| <img src="assets/agents/googlegemini.svg" width="16" height="16" alt="" align="absmiddle"> | Gemini&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2) |
+| <img src="assets/agents/googlegemini.svg" width="16" height="16" alt="" align="absmiddle"> | Gemini&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2.1) |
 | 🦞 | OpenClaw | no | with an `AGENTS.md` line (the plugin adds it) | install ✓, runs pending | 5/5 (v0.1.6) |
 | | Codex&nbsp;CLI | CLI: no. ChatGPT desktop app browser: yes (docs, untested) | no | ✗ needs a setting for headless runs | 3/3 (v0.2, with the setting) |
-| <img src="assets/agents/cursor.svg" width="16" height="16" alt="" align="absmiddle"> | Cursor&nbsp;CLI | no | yes | proof running | 5/5 (v0.1.6, copied folder) |
-| <img src="assets/agents/opencode.svg" width="16" height="16" alt="" align="absmiddle"> | OpenCode | no (its browser is hidden from CLI runs) | yes | proof running | 10/10 (v0.1.6, copied folder) |
+| <img src="assets/agents/cursor.svg" width="16" height="16" alt="" align="absmiddle"> | Cursor&nbsp;CLI | no | yes | ✓ | 2/2 (v0.2.1; 3/3 on v0.2) |
+| <img src="assets/agents/opencode.svg" width="16" height="16" alt="" align="absmiddle"> | OpenCode | no (its browser is hidden from CLI runs) | yes | runs pending (free-model limit) | 10/10 (v0.1.6, copied folder) |
 
 "Own WebMCP support" means the agent finds and calls page tools without this skill. We check this first for every
 agent.
@@ -81,7 +81,12 @@ agent.
   `gemini skills install https://github.com/hadarge/webmcp-agent-skill.git --path plugin/skills/webmcp`.
 - **Headless:** `gemini -p "<task>" --yolo`, in a trusted folder. Without `--yolo`, the model gets neither the browser
   nor the skill.
-- **Results (v0.2, 0.73.0, gemini-3.5-flash-lite):** 3/3 tool calls, 0 clicks, 5 to 7 steps.
+- **Results (v0.2.1, 0.73.0, gemini-3.5-flash-lite):** 3/3 tool calls through Chrome DevTools MCP's own
+  `execute_webmcp_tool`, 0 clicks, no duplicates, about 21 s per task.
+- **v0.2:** 3/3 tool calls, 0 clicks, 5 to 7 steps (through `evaluate_script`).
+- **Gemini CLI quirk (seen on v0.2.1):** it sometimes adds its own `wait_for_previous` argument to parallel calls, which
+  Chrome DevTools MCP rejects. In one early run the agent then redid all three adds, one twice. v0.2.1 says to resend
+  only the rejected calls; the 3 runs after that had no duplicates.
 - **Earlier (v0.1.6):** 5/5 with the skill (6 to 7 steps), 0/5 without (14 to 16 steps).
 - **Notes:**
   - The free tier allows about 20 requests a day on the default model, which is about 2 tasks.
@@ -133,11 +138,14 @@ agent.
   - The skill, with the open `skills` installer, into `~/.agents/skills`.
   - The browser, in `~/.cursor/mcp.json`. The CLI has no plugin install command, so this step writes the file.
   ```
-  npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
+  npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--categoryExperimentalWebmcp","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
   ```
 - **Headless:** `cursor-agent -p "<task>" --force --approve-mcps`. Without `--force`, every browser call is denied.
-- **Results (v0.2, 2026.12.14, model Auto):** 3/3 tool calls, 0 clicks, 6 steps, 20 to 32 s. The skill was read first in
-  every run.
+- **Results (v0.2.1, model Auto):** 2/2 tool calls through `execute_webmcp_tool`, 0 clicks, 18 to 21 s. The third run
+  was stopped by the account's usage limit before it started.
+- **v0.2 (2026.12.14):** 3/3 tool calls, 0 clicks, 6 steps, 20 to 32 s. The skill was read first in every run.
+- **Upgrading:** the line keeps an existing `chrome-devtools` entry in `~/.cursor/mcp.json`. Add
+  `--categoryExperimentalWebmcp` to its `args` by hand to get the native WebMCP tools.
 - **Earlier (v0.1.6, skill copied into `.cursor/skills`):** 5/5 tool calls, 6 to 8 steps; without the skill, 0/5 and
   10 to 16 steps.
 - **Notes:**
@@ -151,7 +159,7 @@ agent.
   `opencode run` has no browser.
 - **Install (installs fine; runs pending):**
   ```
-  npx -y skills add hadarge/webmcp-agent-skill -g -a opencode -s webmcp -y && opencode mcp add --global chrome-devtools -- npx -y chrome-devtools-mcp@latest --chromeArg=--enable-features=WebMCPTesting,WebMCP
+  npx -y skills add hadarge/webmcp-agent-skill -g -a opencode -s webmcp -y && opencode mcp add --global chrome-devtools -- npx -y chrome-devtools-mcp@latest --categoryExperimentalWebmcp --chromeArg=--enable-features=WebMCPTesting,WebMCP
   ```
 - **Results (v0.1.6, v2.5.1, free models, skill copied into `.opencode/skills`):** 10/10 tool calls, 6 to 11 steps;
   without the skill, 0/9 clean (7 clicked; 2 found the tools by trial and error).
@@ -166,8 +174,10 @@ Newest first. "Ours" means a change in this skill; "theirs" means a change in an
 
 | Date | Whose | Change | Effect |
 |---|---|---|---|
+| 2026-12-15 | ours | v0.2.1: Chrome DevTools MCP starts with `--categoryExperimentalWebmcp`, and the skill uses its `list_webmcp_tools` / `execute_webmcp_tool` when present | Gemini 3/3 and Cursor 2/2 through the native tools |
+| 2026-12-15 | theirs | Chrome DevTools MCP 1.16.0 has WebMCP tools behind `--categoryExperimentalWebmcp`; with it, every navigation result lists the page's tools | Agents see page tools without running a script |
 | 2026-12-15 | theirs | Cursor CLI `-p` denies browser calls without `--force` | Headless Cursor needs `--force --approve-mcps` |
-| 2026-12-15 | ours | v0.2 (not yet released): `window.toolManager` / `window.getTools()` support, the user's own request counts as confirmation, new `webmcp-chrome` plugin (skill plus browser), Gemini extension | One-line install proven for Claude Code, Copilot, Gemini and Cursor |
+| 2026-12-15 | ours | v0.2: `window.toolManager` / `window.getTools()` support, the user's own request counts as confirmation, new `webmcp-chrome` plugin (skill plus browser), Gemini extension | One-line install proven for Claude Code, Copilot, Gemini and Cursor |
 | 2026-12-15 | theirs | OpenClaw 2026.12.11 requires `--accept-capabilities` for plugin installs | The old install line fails |
 | 2026-12-15 | theirs | Codex 0.177.4 `codex exec` cancels MCP tool calls without an approval setting | Headless Codex needs `default_tools_approval_mode = "approve"` |
 | 2026-12-14 | theirs | WebMCP spec #416 moves tool registration to `window.toolManager` (behind the `WebMCPv2` flag in Canary) | Covered by v0.2 |

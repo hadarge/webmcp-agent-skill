@@ -41,6 +41,7 @@ const gemMcp = gem.mcpServers?.['chrome-devtools'];
 for (const [f, s] of [['plugin-chrome/.mcp.json', chromeMcp], ['gemini-extension.json', gemMcp]]) {
   if (s?.command !== 'npx' || !s.args?.includes('chrome-devtools-mcp@latest')) fail(`${f}: chrome-devtools server must run npx chrome-devtools-mcp@latest`);
   if (!s?.args?.some((a) => /^--chromeArg=--enable-features=.*\bWebMCP\b/.test(a))) fail(`${f}: chrome-devtools server must start Chrome with WebMCP enabled`);
+  if (!s?.args?.includes('--categoryExperimentalWebmcp')) fail(`${f}: chrome-devtools server must turn on its WebMCP tools (--categoryExperimentalWebmcp)`);
 }
 if (JSON.stringify(chromeMcp?.args) !== JSON.stringify(gemMcp?.args)) fail('chrome-devtools args differ between plugin-chrome/.mcp.json and gemini-extension.json');
 
