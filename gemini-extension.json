@@ -1,0 +1,11 @@
+{
+  "name": "webmcp",
+  "version": "0.2.0",
+  "description": "Use the WebMCP tools a web page offers instead of clicking. Brings the webmcp skill and Chrome DevTools MCP, which opens its own Chrome with WebMCP turned on.",
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--chromeArg=--enable-features=WebMCPTesting,WebMCP"]
+    }
+  }
+}
