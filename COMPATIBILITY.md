@@ -129,14 +129,17 @@ agent.
 
 ## <img src="assets/agents/cursor.svg" width="20" height="20" alt="" align="top"> Cursor CLI
 
-- **Install (candidate, proof running):**
+- **Install (tested):**
   - The skill, with the open `skills` installer, into `~/.agents/skills`.
   - The browser, in `~/.cursor/mcp.json`. The CLI has no plugin install command, so this step writes the file.
   ```
   npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
   ```
-- **Results (v0.1.6, 2026.12.14, skill copied into `.cursor/skills`):** 5/5 tool calls, 6 to 8 steps; without the
-  skill, 0/5 and 10 to 16 steps.
+- **Headless:** `cursor-agent -p "<task>" --force --approve-mcps`. Without `--force`, every browser call is denied.
+- **Results (v0.2, 2026.12.14, model Auto):** 3/3 tool calls, 0 clicks, 6 steps, 20 to 32 s. The skill was read first in
+  every run.
+- **Earlier (v0.1.6, skill copied into `.cursor/skills`):** 5/5 tool calls, 6 to 8 steps; without the skill, 0/5 and
+  10 to 16 steps.
 - **Notes:**
   - Cursor also reads `~/.claude/skills` and `~/.agents/skills`.
   - The `skills` installer is a third-party npm package and sends telemetry (`DO_NOT_TRACK=1` turns it off).
@@ -146,12 +149,13 @@ agent.
 
 - **Own support:** none. Its built-in browser is hidden from agents unless a desktop browser pane is attached, so
   `opencode run` has no browser.
-- **Install (candidate, proof running):**
+- **Install (installs fine; runs pending):**
   ```
   npx -y skills add hadarge/webmcp-agent-skill -g -a opencode -s webmcp -y && opencode mcp add --global chrome-devtools -- npx -y chrome-devtools-mcp@latest --chromeArg=--enable-features=WebMCPTesting,WebMCP
   ```
 - **Results (v0.1.6, v2.5.1, free models, skill copied into `.opencode/skills`):** 10/10 tool calls, 6 to 11 steps;
   without the skill, 0/9 clean (7 clicked; 2 found the tools by trial and error).
+- **v0.2 runs:** blocked by OpenCode's free hosted model limit ("Free usage limit reached", about 70 min wait). Retry scheduled.
 - **Notes:** OpenCode also reads `~/.claude/skills`, so a Claude Code skill install already covers it.
 
 ---
@@ -162,7 +166,8 @@ Newest first. "Ours" means a change in this skill; "theirs" means a change in an
 
 | Date | Whose | Change | Effect |
 |---|---|---|---|
-| 2026-12-15 | ours | v0.2 (not yet released): `window.toolManager` / `window.getTools()` support, the user's own request counts as confirmation, new `webmcp-chrome` plugin (skill plus browser), Gemini extension | One-line install proven for Claude Code, Copilot and Gemini |
+| 2026-12-15 | theirs | Cursor CLI `-p` denies browser calls without `--force` | Headless Cursor needs `--force --approve-mcps` |
+| 2026-12-15 | ours | v0.2 (not yet released): `window.toolManager` / `window.getTools()` support, the user's own request counts as confirmation, new `webmcp-chrome` plugin (skill plus browser), Gemini extension | One-line install proven for Claude Code, Copilot, Gemini and Cursor |
 | 2026-12-15 | theirs | OpenClaw 2026.12.11 requires `--accept-capabilities` for plugin installs | The old install line fails |
 | 2026-12-15 | theirs | Codex 0.177.4 `codex exec` cancels MCP tool calls without an approval setting | Headless Codex needs `default_tools_approval_mode = "approve"` |
 | 2026-12-14 | theirs | WebMCP spec #416 moves tool registration to `window.toolManager` (behind the `WebMCPv2` flag in Canary) | Covered by v0.2 |

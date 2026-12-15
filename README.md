@@ -63,9 +63,19 @@ gemini extensions install https://github.com/hadarge/webmcp-agent-skill --consen
 Gemini loads MCP servers only in a trusted folder. In headless mode (`gemini -p`), add `--yolo`, or the model gets
 neither the browser nor the skill.
 
+### <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="top"> Cursor CLI
+
+Skill (in `~/.agents/skills`) plus browser (in `~/.cursor/mcp.json`; an existing `chrome-devtools` entry is kept):
+
+```
+npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
+```
+
+Headless (`cursor-agent -p`): add `--force --approve-mcps`, or the browser calls are denied.
+
 ### More agents
 
-OpenClaw, Codex CLI, Cursor CLI and OpenCode work with the skill too, but their install is not yet a tested single
+OpenClaw, Codex CLI and OpenCode work with the skill too, but their install is not yet a tested single
 line. The steps, results and open issues for every agent are in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 Any other agent that reads `SKILL.md` skills: copy `plugin/skills/webmcp/` into its skills folder (for example
@@ -76,7 +86,7 @@ agent's instructions (`AGENTS.md`, rules file).
 
 The agent needs a browser tool that runs JavaScript in the page, and Chrome 149 or later with WebMCP on.
 
-- The lines above that bring a browser (`webmcp-chrome`, Copilot, Gemini) use
+- The lines above that bring a browser (`webmcp-chrome`, Copilot, Gemini, Cursor) use
   [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). It opens its own Chrome window
   (your installed Chrome, with a separate profile) with `--enable-features=WebMCPTesting,WebMCP`, so WebMCP works
   on any page. It needs Node.js (`npx`).
@@ -107,7 +117,7 @@ before tools with side effects, and never fakes a result.
 | <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="top"> Gemini CLI | one line | ✓ 3/3 tool calls, 5 to 7 steps (0.73.0, gemini-3.5-flash-lite, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
 | 🦞 OpenClaw | [see details](COMPATIBILITY.md#openclaw) | ✓ 5/5 (2026.12.10); the install needs a new flag since 2026.12.11 |
 | Codex CLI | [see details](COMPATIBILITY.md#codex-cli) | ✓ 3/3 with an `AGENTS.md` line and a tool-approval setting |
-| <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="top"> Cursor CLI | [see details](COMPATIBILITY.md#cursor-cli) | ✓ 5/5 (skill folder copied by hand) |
+| <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="top"> Cursor CLI | one line | ✓ 3/3 tool calls, 6 steps (2026.12.14, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
 | <img src="assets/agents/opencode.svg" width="18" height="18" alt="" align="top"> OpenCode | [see details](COMPATIBILITY.md#opencode) | ✓ 10/10 (skill folder copied by hand) |
 | Others | | untested: [tell us how it went](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=agent-report.md) |
 
