@@ -1,6 +1,6 @@
 ---
 name: webmcp
-description: Use when a web page may offer WebMCP tools (agent tools registered by the page), or when asked to do something on a website in the browser. Before clicking or typing, check for page tools (window.getTools, and the modelContext object of document and of navigator) and call them instead.
+description: Use when a web page may offer WebMCP tools (agent tools registered by the page), or when asked to do something on a website in the browser. Before clicking or typing, check for page tools on the modelContext object of document and of navigator, and call them instead.
 ---
 
 # Calling WebMCP page tools
@@ -13,6 +13,10 @@ tool runs an expression instead, call it: `(async () => { ... })()`. The bracket
 (`document['modelContext']`) is on purpose; it is the same as dot access.
 
 ## Check first, before clicking
+
+Run this in the page as soon as it has loaded, before any snapshot, fill or click, even when the page looks like a
+simple form (tools are invisible on the page). If your browser tool rejects the call itself (for example a missing
+page id argument), fix the call and run the check again; do not skip it.
 
 ```js
 async () => {

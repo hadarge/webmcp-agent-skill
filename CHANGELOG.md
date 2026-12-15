@@ -6,6 +6,9 @@
   `window.getTools()` when it exists, and calls use `tool.execute(input)` there; otherwise `document.modelContext`
   and `navigator.modelContext` as before. Results may be objects, JSON strings or plain text.
 - Both code blocks are now `async () => { ... }` functions, which chrome-devtools-mcp and OpenClaw need.
+- The check step now says to run it before any snapshot, fill or click, and to fix and rerun a rejected call
+  rather than skip it. The frontmatter description is unchanged from 0.1.6.
+- Claude Code (Sonnet 5.5) in Canary, toolManager-only Notes page, 10 runs: 9/10 used the tool (0.1.6: 10/10).
 - Tested in Chrome Canary 161.0.8218.0 with `--enable-blink-features=WebMCPv2` (tools registered with
   `window.toolManager` are listed and run through `document.modelContext` there; `window.getTools` does not exist
   yet) and on the v1 demo in Chrome 159.
