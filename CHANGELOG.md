@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (branch webmcp-v2)
+
+- Ready for Chrome's newer WebMCP API (pages register with `window.toolManager`). Discovery also reads
+  `window.getTools()` when it exists, and calls use `tool.execute(input)` there; otherwise `document.modelContext`
+  and `navigator.modelContext` as before. Results may be objects, JSON strings or plain text.
+- Both code blocks are now `async () => { ... }` functions, which chrome-devtools-mcp and OpenClaw need.
+- Tested in Chrome Canary 161.0.8218.0 with `--enable-blink-features=WebMCPv2` (tools registered with
+  `window.toolManager` are listed and run through `document.modelContext` there; `window.getTools` does not exist
+  yet) and on the v1 demo in Chrome 159.
+
 ## 0.1.6 (2026-12-14)
 
 - Fix: a tool that returns plain text (for example `Added 1 item to the cart.`) was reported as
