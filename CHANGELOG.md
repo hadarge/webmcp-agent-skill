@@ -1,17 +1,32 @@
 # Changelog
 
-## Unreleased (branch webmcp-v2)
+## 0.2.0 (2026-12-15)
 
-- Ready for Chrome's newer WebMCP API (pages register with `window.toolManager`). Discovery also reads
+One line to install in each agent we tested, and a browser for agents that have none.
+
+- New plugin `webmcp-chrome` in the same marketplace: the skill plus Chrome DevTools MCP, which opens its own Chrome
+  with WebMCP turned on (`--enable-features=WebMCPTesting,WebMCP`). For CLI agents without a browser (Codex CLI,
+  Copilot CLI). The `webmcp` plugin stays skill-only, so Claude Code and Claude in Chrome users get no extra MCP
+  server.
+- Gemini CLI extension: `gemini extensions install https://github.com/hadarge/webmcp-agent-skill` brings the skill
+  and the same browser (root `gemini-extension.json`, and `skills/` links to `plugin/skills/`).
+- README: one install line per agent (Claude Code, Claude in Chrome, OpenClaw, Copilot CLI, Gemini CLI, Codex CLI,
+  Cursor CLI, OpenCode) and a shared note on Chrome with WebMCP. Codex shows the model only skill names, so its line
+  also adds one sentence to `~/.codex/AGENTS.md` (once). Cursor and OpenCode use `npx skills add` and their own MCP
+  config.
+- Skill: if the user's own request already asked for exactly that action, that request is the yes. In Codex CLI,
+  2 of 5 runs found the tool and then stopped to ask; with this sentence, 5/5.
+- Skill: ready for Chrome's newer WebMCP API (pages register with `window.toolManager`). Discovery also reads
   `window.getTools()` when it exists, and calls use `tool.execute(input)` there; otherwise `document.modelContext`
-  and `navigator.modelContext` as before. Results may be objects, JSON strings or plain text.
-- Both code blocks are now `async () => { ... }` functions, which chrome-devtools-mcp and OpenClaw need.
-- The check step now says to run it before any snapshot, fill or click, and to fix and rerun a rejected call
-  rather than skip it. The frontmatter description is unchanged from 0.1.6.
-- Claude Code (Sonnet 5.5) in Canary, toolManager-only Notes page, 10 runs: 9/10 used the tool (0.1.6: 10/10).
-- Tested in Chrome Canary 161.0.8218.0 with `--enable-blink-features=WebMCPv2` (tools registered with
-  `window.toolManager` are listed and run through `document.modelContext` there; `window.getTools` does not exist
-  yet) and on the v1 demo in Chrome 159.
+  and `navigator.modelContext` as before. Results may be objects, JSON strings or plain text (the 0.1.6 fix stays).
+- Skill: both code blocks are now `async () => { ... }` functions, which chrome-devtools-mcp and OpenClaw need. The
+  check step says to run it before any snapshot, fill or click, and to fix and rerun a rejected call rather than skip
+  it. The frontmatter description is unchanged from 0.1.6. Claude Code (Sonnet 5.5) in Canary, toolManager-only Notes
+  page, 10 runs: 9/10 used the tool (0.1.6: 10/10). Tested in Chrome Canary 161.0.8218.0 with
+  `--enable-blink-features=WebMCPv2` (tools registered with `window.toolManager` are listed and run through
+  `document.modelContext` there; `window.getTools` does not exist yet) and on the v1 demo in Chrome 159.
+- The validator checks the new manifests, that `plugin-chrome/` holds an exact copy of the skill (plugin loaders
+  drop symlinks), that `webmcp` has no MCP server, and one version everywhere.
 
 ## 0.1.6 (2026-12-14)
 

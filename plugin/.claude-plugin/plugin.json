@@ -1,6 +1,6 @@
 {
   "name": "webmcp",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "description": "Use the WebMCP tools a web page offers instead of clicking: find them on the page's modelContext object and call them.",
   "author": {
     "name": "hadarge",
