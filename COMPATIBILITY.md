@@ -17,23 +17,23 @@ skill version).
 
 ## Summary
 
-| Agent | Own WebMCP support | Skill loads by itself | One tested line | Result (latest) |
-|---|---|---|---|---|
-| <img src="assets/agents/claude.svg" width="16" height="16" alt="" align="top"> Claude Code | no | yes | ✓ | 3/3 (v0.2) |
-| <img src="assets/agents/googlechrome.svg" width="16" height="16" alt="" align="top"> Claude in Chrome | no | yes | ✓ (same line as Claude Code) | 5/5 (v0.1) |
-| <img src="assets/agents/githubcopilot.svg" width="16" height="16" alt="" align="top"> GitHub Copilot CLI | no | yes | ✓ | 3/3 (v0.2) |
-| <img src="assets/agents/googlegemini.svg" width="16" height="16" alt="" align="top"> Gemini CLI | no | yes | ✓ | 3/3 (v0.2) |
-| 🦞 OpenClaw | no | with an `AGENTS.md` line (the plugin adds it) | install ✓, runs pending | 5/5 (v0.1.6) |
-| Codex CLI | CLI: no. ChatGPT desktop app browser: yes (docs, untested) | no | ✗ needs a setting for headless runs | 3/3 (v0.2, with the setting) |
-| <img src="assets/agents/cursor.svg" width="16" height="16" alt="" align="top"> Cursor CLI | no | yes | proof running | 5/5 (v0.1.6, copied folder) |
-| <img src="assets/agents/opencode.svg" width="16" height="16" alt="" align="top"> OpenCode | no (its browser is hidden from CLI runs) | yes | proof running | 10/10 (v0.1.6, copied folder) |
+| | Agent | Own WebMCP support | Skill loads by itself | One tested line | Result (latest) |
+|:-:|---|---|---|---|---|
+| <img src="assets/agents/claude.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;Code | no | yes | ✓ | 3/3 (v0.2) |
+| <img src="assets/agents/googlechrome.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | no | yes | ✓ (same line as Claude Code) | 5/5 (v0.1) |
+| <img src="assets/agents/githubcopilot.svg" width="16" height="16" alt="" align="absmiddle"> | GitHub&nbsp;Copilot&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2) |
+| <img src="assets/agents/googlegemini.svg" width="16" height="16" alt="" align="absmiddle"> | Gemini&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2) |
+| 🦞 | OpenClaw | no | with an `AGENTS.md` line (the plugin adds it) | install ✓, runs pending | 5/5 (v0.1.6) |
+| | Codex&nbsp;CLI | CLI: no. ChatGPT desktop app browser: yes (docs, untested) | no | ✗ needs a setting for headless runs | 3/3 (v0.2, with the setting) |
+| <img src="assets/agents/cursor.svg" width="16" height="16" alt="" align="absmiddle"> | Cursor&nbsp;CLI | no | yes | proof running | 5/5 (v0.1.6, copied folder) |
+| <img src="assets/agents/opencode.svg" width="16" height="16" alt="" align="absmiddle"> | OpenCode | no (its browser is hidden from CLI runs) | yes | proof running | 10/10 (v0.1.6, copied folder) |
 
 "Own WebMCP support" means the agent finds and calls page tools without this skill. We check this first for every
 agent.
 
 ---
 
-## <img src="assets/agents/claude.svg" width="20" height="20" alt="" align="top"> Claude Code
+## <img src="assets/agents/claude.svg" width="20" height="20" alt="" align="absmiddle"> Claude Code
 
 - **Install, skill only (tested):**
   ```
@@ -48,7 +48,7 @@ agent.
 - **Results (v0.2, 2.1.346, Opus 5.5):** 3/3 tool calls, 0 clicks, 5 steps per task, about 24 s and $0.12 to
   $0.20 per task.
 
-## <img src="assets/agents/googlechrome.svg" width="20" height="20" alt="" align="top"> Claude in Chrome
+## <img src="assets/agents/googlechrome.svg" width="20" height="20" alt="" align="absmiddle"> Claude in Chrome
 
 - **Install:** the skill-only Claude Code line, then `claude --chrome`. Turn on `chrome://flags/#enable-webmcp-testing`
   in your Chrome (not needed on sites with a WebMCP origin-trial token).
@@ -56,7 +56,7 @@ agent.
   page with no agent hints.
 - **Open:** re-run with v0.2.
 
-## <img src="assets/agents/githubcopilot.svg" width="20" height="20" alt="" align="top"> GitHub Copilot CLI
+## <img src="assets/agents/githubcopilot.svg" width="20" height="20" alt="" align="absmiddle"> GitHub Copilot CLI
 
 - **Install (tested):**
   ```
@@ -71,7 +71,7 @@ agent.
     `plugin.json`.
   - Not tested: Copilot's built-in `browser-use` plugin and VS Code agent mode.
 
-## <img src="assets/agents/googlegemini.svg" width="20" height="20" alt="" align="top"> Gemini CLI
+## <img src="assets/agents/googlegemini.svg" width="20" height="20" alt="" align="absmiddle"> Gemini CLI
 
 - **Install (tested):**
   ```
@@ -127,7 +127,7 @@ agent.
   - Decide whether the line should also add the approval setting. It would approve browser tools in the TUI too.
   - A plugin `SessionStart` hook could add the `AGENTS.md` line, but Codex requires every hook to be trusted by hand.
 
-## <img src="assets/agents/cursor.svg" width="20" height="20" alt="" align="top"> Cursor CLI
+## <img src="assets/agents/cursor.svg" width="20" height="20" alt="" align="absmiddle"> Cursor CLI
 
 - **Install (tested):**
   - The skill, with the open `skills` installer, into `~/.agents/skills`.
@@ -145,7 +145,7 @@ agent.
   - The `skills` installer is a third-party npm package and sends telemetry (`DO_NOT_TRACK=1` turns it off).
   - Not tested: the Cursor IDE's built-in browser, which has no documented JavaScript tool.
 
-## <img src="assets/agents/opencode.svg" width="20" height="20" alt="" align="top"> OpenCode
+## <img src="assets/agents/opencode.svg" width="20" height="20" alt="" align="absmiddle"> OpenCode
 
 - **Own support:** none. Its built-in browser is hidden from agents unless a desktop browser pane is attached, so
   `opencode run` has no browser.

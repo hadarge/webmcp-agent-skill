@@ -22,7 +22,7 @@ If it worked for your agent, a ⭐ helps other people find it.
 One line per agent. Every line below was run as written and then tested: the agent called the page's tools on
 3 of 3 tasks (Dec 2026). Start a new session afterwards; skills load at startup.
 
-### <img src="assets/agents/claude.svg" width="18" height="18" alt="" align="top"> Claude Code
+### <img src="assets/agents/claude.svg" width="18" height="18" alt="" align="absmiddle"> Claude Code
 
 Skill only, for when you already have a browser tool (Claude in Chrome, Chrome DevTools MCP):
 
@@ -39,12 +39,12 @@ claude plugin marketplace add hadarge/webmcp-agent-skill && claude plugin instal
 In a session: `/plugin install webmcp --marketplace hadarge/webmcp-agent-skill`. Headless (`claude -p`): allow
 the tools with `--allowedTools "mcp__plugin_webmcp-chrome_chrome-devtools,Skill"`.
 
-### <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="top"> Claude in Chrome
+### <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="absmiddle"> Claude in Chrome
 
 The first Claude Code line above (skill only), then start with `claude --chrome`. WebMCP must be on in that
 Chrome (see [Browser](#browser)).
 
-### <img src="assets/agents/githubcopilot.svg" width="18" height="18" alt="" align="top"> GitHub Copilot CLI
+### <img src="assets/agents/githubcopilot.svg" width="18" height="18" alt="" align="absmiddle"> GitHub Copilot CLI
 
 Skill plus browser:
 
@@ -52,7 +52,7 @@ Skill plus browser:
 copilot plugin marketplace add hadarge/webmcp-agent-skill; copilot plugin install webmcp-chrome@webmcp-agent-skill
 ```
 
-### <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="top"> Gemini CLI
+### <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="absmiddle"> Gemini CLI
 
 Skill plus browser, as an extension:
 
@@ -63,7 +63,7 @@ gemini extensions install https://github.com/hadarge/webmcp-agent-skill --consen
 Gemini loads MCP servers only in a trusted folder. In headless mode (`gemini -p`), add `--yolo`, or the model gets
 neither the browser nor the skill.
 
-### <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="top"> Cursor CLI
+### <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="absmiddle"> Cursor CLI
 
 Skill (in `~/.agents/skills`) plus browser (in `~/.cursor/mcp.json`; an existing `chrome-devtools` entry is kept):
 
@@ -109,17 +109,17 @@ before tools with side effects, and never fakes a result.
 
 ## Compatibility
 
-| Agent | Install | Result |
-|---|---|---|
-| <img src="assets/agents/claude.svg" width="18" height="18" alt="" align="top"> Claude Code | one line | ✓ 3/3 tool calls, 5 steps per task (`webmcp-chrome`, 2.1.346, Dec 2026) |
-| <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="top"> Claude in Chrome | one line | ✓ 5/5 tool calls on a page with no agent hints; without the skill it stopped at `navigator.modelContext` (Dec 2026) |
-| <img src="assets/agents/githubcopilot.svg" width="18" height="18" alt="" align="top"> GitHub Copilot CLI | one line | ✓ 3/3 tool calls, 5 to 9 steps (1.0.126, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
-| <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="top"> Gemini CLI | one line | ✓ 3/3 tool calls, 5 to 7 steps (0.73.0, gemini-3.5-flash-lite, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
-| 🦞 OpenClaw | [see details](COMPATIBILITY.md#openclaw) | ✓ 5/5 (2026.12.10); the install needs a new flag since 2026.12.11 |
-| Codex CLI | [see details](COMPATIBILITY.md#codex-cli) | ✓ 3/3 with an `AGENTS.md` line and a tool-approval setting |
-| <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="top"> Cursor CLI | one line | ✓ 3/3 tool calls, 6 steps (2026.12.14, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
-| <img src="assets/agents/opencode.svg" width="18" height="18" alt="" align="top"> OpenCode | [see details](COMPATIBILITY.md#opencode) | ✓ 10/10 (skill folder copied by hand) |
-| Others | | untested: [tell us how it went](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=agent-report.md) |
+| | Agent | Install | Result |
+|:-:|---|---|---|
+| <img src="assets/agents/claude.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;Code | one line | ✓ 3/3 tool calls, 5 steps per task (`webmcp-chrome`, 2.1.346, Dec 2026) |
+| <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | one line | ✓ 5/5 tool calls on a page with no agent hints; without the skill it stopped at `navigator.modelContext` (Dec 2026) |
+| <img src="assets/agents/githubcopilot.svg" width="18" height="18" alt="" align="absmiddle"> | GitHub&nbsp;Copilot&nbsp;CLI | one line | ✓ 3/3 tool calls, 5 to 9 steps (1.0.126, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
+| <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="absmiddle"> | Gemini&nbsp;CLI | one line | ✓ 3/3 tool calls, 5 to 7 steps (0.73.0, gemini-3.5-flash-lite, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
+| 🦞 | OpenClaw | [see&nbsp;details](COMPATIBILITY.md#openclaw) | ✓ 5/5 (2026.12.10); the install needs a new flag since 2026.12.11 |
+| | Codex&nbsp;CLI | [see&nbsp;details](COMPATIBILITY.md#codex-cli) | ✓ 3/3 with an `AGENTS.md` line and a tool-approval setting |
+| <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="absmiddle"> | Cursor&nbsp;CLI | one line | ✓ 3/3 tool calls, 6 steps (2026.12.14, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
+| <img src="assets/agents/opencode.svg" width="18" height="18" alt="" align="absmiddle"> | OpenCode | [see&nbsp;details](COMPATIBILITY.md#opencode) | ✓ 10/10 (skill folder copied by hand) |
+| | Others | | untested: [tell us how it went](https://github.com/hadarge/webmcp-agent-skill/issues/new?template=agent-report.md) |
 
 ## What the skill covers
 
