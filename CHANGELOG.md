@@ -10,10 +10,9 @@ One line to install in each agent we tested, and a browser for agents that have 
   server.
 - Gemini CLI extension: `gemini extensions install https://github.com/hadarge/webmcp-agent-skill` brings the skill
   and the same browser (root `gemini-extension.json`, and `skills/` links to `plugin/skills/`).
-- README: one install line per agent (Claude Code, Claude in Chrome, OpenClaw, Copilot CLI, Gemini CLI, Codex CLI,
-  Cursor CLI, OpenCode) and a shared note on Chrome with WebMCP. Codex shows the model only skill names, so its line
-  also adds one sentence to `~/.codex/AGENTS.md` (once). Cursor and OpenCode use `npx skills add` and their own MCP
-  config.
+- README: one tested install line each for Claude Code, Claude in Chrome, Copilot CLI, Gemini CLI and Cursor CLI
+  (each run as written, then 3/3 tool calls), with agent logos. New COMPATIBILITY.md: every agent tested (also
+  OpenClaw, Codex CLI, OpenCode), install steps, results, open issues, and a change log of their changes and ours.
 - Skill: if the user's own request already asked for exactly that action, that request is the yes. In Codex CLI,
   2 of 5 runs found the tool and then stopped to ask; with this sentence, 5/5.
 - Skill: ready for Chrome's newer WebMCP API (pages register with `window.toolManager`). Discovery also reads
