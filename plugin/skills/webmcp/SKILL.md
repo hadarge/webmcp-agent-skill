@@ -94,6 +94,6 @@ a `toolResponded` event.
 ## Rules
 
 - Tools that send data, buy, delete or change settings: tell the user what you are about to call, with the input,
-  and get a yes first.
+  and get a yes first. If the user's own request already asked for exactly that action, that request is the yes.
 - Never fake a tool result by editing the page. If a tool cannot be reached, say so.
 - Report what the tool returned, in plain words.
