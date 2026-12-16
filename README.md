@@ -1,4 +1,4 @@
-# webmcp-agent-skill
+# webmcp-agent-skill: the agent side of WebMCP
 
 [![validate](https://github.com/hadarge/webmcp-agent-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hadarge/webmcp-agent-skill/actions/workflows/validate.yml)
 ![Verified on Chrome 157](https://img.shields.io/badge/verified-Chrome%20157%20·%20Dec%202026-3fb950)
@@ -8,7 +8,8 @@
 **Your AI agent can't see WebMCP tools. This one file fixes it.**
 
 An agent skill that teaches an AI agent to **use** the WebMCP tools a web page offers, instead of clicking
-through the page. Most WebMCP skills help you *add* tools to your own site; this one is the other side.
+through the page. Most WebMCP skills (such as [webmcpify](https://github.com/TueJon/webmcpify)) help you *add* tools
+to your own site; this one is the other side, for the agent that uses them. [Docs](https://hadarge.github.io/webmcp-agent-skill/guide.html) · [llms.txt](https://hadarge.github.io/webmcp-agent-skill/llms.txt)
 
 ![An agent without the skill gives up; with the skill it finds the page's tools and calls them](assets/demo.gif)
 

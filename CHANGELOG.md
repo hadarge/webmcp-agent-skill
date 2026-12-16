@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Docs page (`docs/guide.html`), `llms.txt` and a sitemap on the GitHub Pages site. README title says "the agent
+  side of WebMCP". No skill change.
+
 ## 0.2.1 (2026-12-15)
 
 Use Chrome DevTools MCP's own WebMCP tools.

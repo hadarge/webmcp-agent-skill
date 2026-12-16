@@ -1,0 +1,26 @@
+# webmcp-agent-skill
+
+> Agent-side WebMCP skill (MIT). It teaches AI agents (Claude Code, Claude in Chrome, GitHub Copilot CLI, Gemini CLI, Cursor CLI, Codex CLI, OpenCode, OpenClaw) to discover and call the WebMCP tools a web page registers, instead of clicking through the page. Site-side skills such as webmcpify help a site add WebMCP tools; this skill is the other half: it gets agents to use them.
+
+Key facts:
+- In current Chrome the WebMCP object is `document.modelContext` (not `navigator.modelContext`). Discover tools with `getTools()`, call one with `executeTool(toolObject, inputObject)`.
+- With Chrome DevTools MCP started with `--categoryExperimentalWebmcp`, use its `list_webmcp_tools` and `execute_webmcp_tool` tools (`input` is a JSON string).
+- Also works with the MCP-B polyfill (`@mcp-b/global`, v1 to v7) and declarative form tools.
+- Ask the user before tools with side effects; never fake a tool result.
+
+## Docs
+
+- [Docs page](https://hadarge.github.io/webmcp-agent-skill/guide.html): what it does, install per agent, how it works
+- [SKILL.md](https://raw.githubusercontent.com/hadarge/webmcp-agent-skill/main/skills/webmcp/SKILL.md): the skill itself, ready to paste into an agent's instructions
+- [README](https://github.com/hadarge/webmcp-agent-skill#readme): install lines for each agent
+- [COMPATIBILITY.md](https://github.com/hadarge/webmcp-agent-skill/blob/main/COMPATIBILITY.md): tested agents, results, open issues
+- [CHANGELOG.md](https://github.com/hadarge/webmcp-agent-skill/blob/main/CHANGELOG.md): releases
+
+## Try it
+
+- [Live demo page](https://hadarge.github.io/webmcp-agent-skill/): a page with WebMCP tools (`add_note`, `echo`, `get_page_time`, `send_test_message`). Ask an agent to "add 3 notes" there.
+
+## Optional
+
+- [WebMCP explainer (Chrome)](https://developer.chrome.com/docs/ai/webmcp)
+- [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp)
