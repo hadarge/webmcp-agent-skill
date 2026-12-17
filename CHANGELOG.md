@@ -1,9 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (2026-12-17)
 
+Load alongside Claude in Chrome's own browser skill.
+
+- Skill description: use it whenever any browser tool opens a web page (Claude in Chrome, Chrome DevTools MCP,
+  Playwright), also when another browser skill is loaded. New line in the skill: use it together with that skill.
+- Why: on a real site (eleviq.solutions, 15 WebMCP tools), Claude in Chrome loads its built-in `claude-in-chrome`
+  skill first, and with v0.2.1 ours then loaded in only 1 of 2 runs. The other run clicked to the booking page.
+- Proof (Claude in Chrome, same task, "next free call slots, don't book"): v0.2.2 loaded in 4/4 runs, called the
+  site's tools in 4/4, 0 clicks. Without the skill: 0/2 used the tools. Claude Code with Chrome DevTools MCP: 2/2
+  through `execute_webmcp_tool`.
 - Docs page (`docs/guide.html`), `llms.txt` and a sitemap on the GitHub Pages site. README title says "the agent
-  side of WebMCP". No skill change.
+  side of WebMCP".
 
 ## 0.2.1 (2026-12-15)
 

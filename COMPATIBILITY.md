@@ -20,7 +20,7 @@ skill version).
 | | Agent | Own WebMCP support | Skill loads by itself | One tested line | Result (latest) |
 |:-:|---|---|---|---|---|
 | <img src="assets/agents/claude.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;Code | no | yes | ✓ | 3/3 (v0.2) |
-| <img src="assets/agents/googlechrome.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | no | yes | ✓ (same line as Claude Code) | 5/5 (v0.1) |
+| <img src="assets/agents/googlechrome.svg" width="16" height="16" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | no | yes (v0.2.2; loads next to its own browser skill) | ✓ (same line as Claude Code) | 4/4 (v0.2.2, real site) |
 | <img src="assets/agents/githubcopilot.svg" width="16" height="16" alt="" align="absmiddle"> | GitHub&nbsp;Copilot&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2) |
 | <img src="assets/agents/googlegemini.svg" width="16" height="16" alt="" align="absmiddle"> | Gemini&nbsp;CLI | no | yes | ✓ | 3/3 (v0.2.1) |
 | 🦞 | OpenClaw | no | with an `AGENTS.md` line (the plugin adds it) | install ✓, runs pending | 5/5 (v0.1.6) |
@@ -54,7 +54,11 @@ agent.
   in your Chrome (not needed on sites with a WebMCP origin-trial token).
 - **Results (v0.1, Dec 2026):** without the skill it stopped at `navigator.modelContext`. With it, 5/5 tool calls on a
   page with no agent hints.
-- **Open:** re-run with v0.2.
+- **Results (v0.2.2, Dec 17, real site eleviq.solutions with 15 WebMCP tools, task "next free call slots, don't
+  book"):** without the skill 0/2 used the site's tools (both clicked to the booking page and read it). v0.2.1: our
+  skill loaded in 1 of 2 runs, because Claude in Chrome loads its own `claude-in-chrome` skill first. v0.2.2 (description
+  names Claude in Chrome and says to load it next to other browser skills): loaded 4/4, tools called 4/4, 0 clicks,
+  48 to 63 s, about $0.45 per task.
 
 ## <img src="assets/agents/githubcopilot.svg" width="20" height="20" alt="" align="absmiddle"> GitHub Copilot CLI
 
@@ -174,6 +178,7 @@ Newest first. "Ours" means a change in this skill; "theirs" means a change in an
 
 | Date | Whose | Change | Effect |
 |---|---|---|---|
+| 2026-12-17 | ours | v0.2.2: skill description names Claude in Chrome and other browser tools, and says to load it next to another browser skill | Claude in Chrome: skill loaded 4/4 (was 1/2), site tools 4/4 |
 | 2026-12-15 | ours | v0.2.1: Chrome DevTools MCP starts with `--categoryExperimentalWebmcp`, and the skill uses its `list_webmcp_tools` / `execute_webmcp_tool` when present | Gemini 3/3 and Cursor 2/2 through the native tools |
 | 2026-12-15 | theirs | Chrome DevTools MCP 1.16.0 has WebMCP tools behind `--categoryExperimentalWebmcp`; with it, every navigation result lists the page's tools | Agents see page tools without running a script |
 | 2026-12-15 | theirs | Cursor CLI `-p` denies browser calls without `--force` | Headless Cursor needs `--force --approve-mcps` |

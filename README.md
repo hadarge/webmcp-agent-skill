@@ -113,7 +113,7 @@ before tools with side effects, and never fakes a result.
 | | Agent | Install | Result |
 |:-:|---|---|---|
 | <img src="assets/agents/claude.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;Code | one line | ✓ 3/3 tool calls, 5 steps per task (`webmcp-chrome`, 2.1.346, Dec 2026) |
-| <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | one line | ✓ 5/5 tool calls on a page with no agent hints; without the skill it stopped at `navigator.modelContext` (Dec 2026) |
+| <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="absmiddle"> | Claude&nbsp;in&nbsp;Chrome | one line | ✓ 4/4 tool calls on a real booking site, 0 clicks (v0.2.2); without the skill 0/2, it read the page instead. Earlier: 5/5 on a page with no agent hints |
 | <img src="assets/agents/githubcopilot.svg" width="18" height="18" alt="" align="absmiddle"> | GitHub&nbsp;Copilot&nbsp;CLI | one line | ✓ 3/3 tool calls, 5 to 9 steps (1.0.126, Dec 2026). Earlier: 5/5 with the skill, 0/5 without |
 | <img src="assets/agents/googlegemini.svg" width="18" height="18" alt="" align="absmiddle"> | Gemini&nbsp;CLI | one line | ✓ 3/3 tool calls through Chrome DevTools MCP's WebMCP tools, about 21 s (0.73.0, gemini-3.5-flash-lite, v0.2.1). Earlier: 5/5 with the skill, 0/5 without |
 | 🦞 | OpenClaw | [see&nbsp;details](COMPATIBILITY.md#openclaw) | ✓ 5/5 (2026.12.10); the install needs a new flag since 2026.12.11 |

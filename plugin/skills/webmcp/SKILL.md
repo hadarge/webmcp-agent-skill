@@ -1,12 +1,15 @@
 ---
 name: webmcp
-description: Use when a web page may offer WebMCP tools (agent tools registered by the page), or when asked to do something on a website in the browser. Before clicking or typing, check for page tools on the modelContext object of document and of navigator, and call them instead.
+description: Use whenever you open or act on a web page in a browser (Claude in Chrome, Chrome DevTools MCP, Playwright or any other browser tool), also when another browser skill is loaded too. Right after the page loads, before reading, clicking or typing, check whether the page offers WebMCP tools (agent tools the page registers on the modelContext object of document or navigator) and call them instead.
 ---
 
 # Calling WebMCP page tools
 
 Some web pages register tools for AI agents (the WebMCP standard). Calling a tool is faster and more reliable
 than clicking: the page runs its own code and returns a result.
+
+Use this skill together with any other browser skill you have loaded (for example the one that comes with Claude in
+Chrome): that skill tells you how to drive the browser, this one tells you to check the page's own tools first.
 
 Both blocks below are async functions. Pass them as-is to a browser tool that runs a function in the page. If your
 tool runs an expression instead, call it: `(async () => { ... })()`. The bracket notation
