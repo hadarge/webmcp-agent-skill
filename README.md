@@ -37,8 +37,7 @@ No browser tool yet? The same skill plus a browser (see [Browser](#browser)):
 claude plugin marketplace add hadarge/webmcp-agent-skill && claude plugin install webmcp-chrome@webmcp-agent-skill
 ```
 
-In a session: `/plugin install webmcp --marketplace hadarge/webmcp-agent-skill`. Headless (`claude -p`): allow
-the tools with `--allowedTools "mcp__plugin_webmcp-chrome_chrome-devtools,Skill"`.
+In a session: `/plugin install webmcp --marketplace hadarge/webmcp-agent-skill`.
 
 ### <img src="assets/agents/googlechrome.svg" width="18" height="18" alt="" align="absmiddle"> Claude in Chrome
 
@@ -61,8 +60,7 @@ Skill plus browser, as an extension:
 gemini extensions install https://github.com/hadarge/webmcp-agent-skill --consent
 ```
 
-Gemini loads MCP servers only in a trusted folder. In headless mode (`gemini -p`), add `--yolo`, or the model gets
-neither the browser nor the skill.
+Gemini loads MCP servers only in a trusted folder.
 
 ### <img src="assets/agents/cursor.svg" width="18" height="18" alt="" align="absmiddle"> Cursor CLI
 
@@ -72,12 +70,13 @@ Skill (in `~/.agents/skills`) plus browser (in `~/.cursor/mcp.json`; an existing
 npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--categoryExperimentalWebmcp","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
 ```
 
-Headless (`cursor-agent -p`): add `--force --approve-mcps`, or the browser calls are denied.
-
 ### More agents
 
 OpenClaw, Codex CLI and OpenCode work with the skill too, but their install is not yet a tested single
 line. The steps, results and open issues for every agent are in [COMPATIBILITY.md](COMPATIBILITY.md).
+
+Each agent asks you before it uses the browser tools. How we ran the tests without a person to answer (headless) is in
+[evals/HEADLESS.md](evals/HEADLESS.md); those settings are for test machines, not for everyday use.
 
 Any other agent that reads `SKILL.md` skills: copy `plugin/skills/webmcp/` into its skills folder (for example
 `~/.agents/skills/webmcp/` or `.claude/skills/webmcp/`). Agents without skills support: paste `SKILL.md` into the

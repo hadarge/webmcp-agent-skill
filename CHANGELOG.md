@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 (2026-12-18)
+
+Docs only; the skill is unchanged.
+
+- The headless commands that turn permission prompts off or widen them (Gemini `-p` in yolo mode, Cursor's force flag,
+  Copilot's allow-all, the Codex approval setting, the OpenClaw install flags) moved from README.md and
+  COMPATIBILITY.md to `evals/HEADLESS.md`, which says to use them only on test machines. Normal use needs none of them:
+  the agent asks before it uses the browser tools.
+
 ## 0.2.2 (2026-12-17)
 
 Load alongside Claude in Chrome's own browser skill.

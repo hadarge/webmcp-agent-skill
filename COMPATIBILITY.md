@@ -44,7 +44,7 @@ agent.
   ```
   claude plugin marketplace add hadarge/webmcp-agent-skill && claude plugin install webmcp-chrome@webmcp-agent-skill
   ```
-- **Headless:** `claude -p "<task>" --allowedTools "mcp__plugin_webmcp-chrome_chrome-devtools,Skill"`.
+- **Headless:** see [evals/HEADLESS.md](evals/HEADLESS.md) (test setups only).
 - **Results (v0.2, 2.1.346, Opus 5.5):** 3/3 tool calls, 0 clicks, 5 steps per task, about 24 s and $0.12 to
   $0.20 per task.
 
@@ -67,7 +67,7 @@ agent.
   copilot plugin marketplace add hadarge/webmcp-agent-skill; copilot plugin install webmcp-chrome@webmcp-agent-skill
   ```
   The line uses `;` because adding a marketplace that is already there exits with an error.
-- **Headless:** `copilot -p "<task>" --allow-all-tools`.
+- **Headless:** see [evals/HEADLESS.md](evals/HEADLESS.md) (test setups only).
 - **Results (v0.2, 1.0.126):** 3/3 tool calls, 0 clicks, 5 to 9 steps. The skill loaded first in every run.
 - **Earlier (v0.1.6):** 5/5 with the skill (6 to 8 steps), 0/5 without (9 to 12 steps, all clicks).
 - **Notes:**
@@ -83,8 +83,7 @@ agent.
   ```
   Brings the skill and the browser. Skill only, as an alternative:
   `gemini skills install https://github.com/hadarge/webmcp-agent-skill.git --path plugin/skills/webmcp`.
-- **Headless:** `gemini -p "<task>" --yolo`, in a trusted folder. Without `--yolo`, the model gets neither the browser
-  nor the skill.
+- **Headless:** see [evals/HEADLESS.md](evals/HEADLESS.md) (test setups only).
 - **Results (v0.2.1, 0.73.0, gemini-3.5-flash-lite):** 3/3 tool calls through Chrome DevTools MCP's own
   `execute_webmcp_tool`, 0 clicks, no duplicates, about 21 s per task.
 - **v0.2:** 3/3 tool calls, 0 clicks, 5 to 7 steps (through `evaluate_script`).
@@ -100,9 +99,10 @@ agent.
 
 - **Install (works on 2026.12.11):**
   ```
-  openclaw plugins install git:hadarge/webmcp-agent-skill --force --accept-capabilities
+  openclaw plugins install git:hadarge/webmcp-agent-skill
   ```
-  - Since OpenClaw 2026.12.11, the install fails without `--accept-capabilities`.
+  - Since OpenClaw 2026.12.11, the install needs you to accept the plugin's capabilities; review them first. The
+    exact command used on the test machine is in [evals/HEADLESS.md](evals/HEADLESS.md).
   - The plugin adds the skill and one `AGENTS.md` line. The line is added in memory; the file on disk is not changed.
 - **Results (v0.1.6, 2026.12.10, Claude Sonnet 5.5):** 5/5 tool calls, 6 to 9 steps per task; without the skill,
   0/5 and 11 to 38 steps. The skill alone, without the line, was not used.
@@ -122,18 +122,13 @@ agent.
 - **Why the `AGENTS.md` line:** Codex shows the model only skill names, not descriptions, so the skill alone was never
   used (0/10). With the line: 5/5.
 - **Headless (`codex exec`):** Codex cancels MCP tool calls it cannot ask about ("interactive approval is unavailable
-  in exec mode"). `approval_policy="never"` does not help. What works is adding this to `~/.codex/config.toml`:
-  ```
-  [plugins."webmcp-chrome@webmcp-agent-skill".mcp_servers.chrome-devtools]
-  default_tools_approval_mode = "approve"
-  ```
+  in exec mode"). The test-machine setting is in [evals/HEADLESS.md](evals/HEADLESS.md).
 - **Results (v0.2, 0.177.4, gpt-6-luna):**
   - With the setting: 3/3 tool calls, 0 clicks, 5 to 7 steps.
   - Without it: 0/1, every browser call cancelled.
   - The skill is listed as `webmcp-chrome:webmcp`; the line's "the `webmcp` skill" still finds it (5/5 reads).
 - **Open:**
   - Test the interactive TUI, where the user can approve each call.
-  - Decide whether the line should also add the approval setting. It would approve browser tools in the TUI too.
   - A plugin `SessionStart` hook could add the `AGENTS.md` line, but Codex requires every hook to be trusted by hand.
 
 ## <img src="assets/agents/cursor.svg" width="20" height="20" alt="" align="absmiddle"> Cursor CLI
@@ -144,7 +139,7 @@ agent.
   ```
   npx -y skills add hadarge/webmcp-agent-skill -g -a cursor -s webmcp -y && node -e 'const fs=require("fs"),f=require("os").homedir()+"/.cursor/mcp.json";let c={};try{c=JSON.parse(fs.readFileSync(f,"utf8"))}catch{}c.mcpServers??={};c.mcpServers["chrome-devtools"]??={command:"npx",args:["-y","chrome-devtools-mcp@latest","--categoryExperimentalWebmcp","--chromeArg=--enable-features=WebMCPTesting,WebMCP"]};fs.mkdirSync(require("path").dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(c,null,2)+"\n")'
   ```
-- **Headless:** `cursor-agent -p "<task>" --force --approve-mcps`. Without `--force`, every browser call is denied.
+- **Headless:** see [evals/HEADLESS.md](evals/HEADLESS.md) (test setups only).
 - **Results (v0.2.1, model Auto):** 2/2 tool calls through `execute_webmcp_tool`, 0 clicks, 18 to 21 s. The third run
   was stopped by the account's usage limit before it started.
 - **v0.2 (2026.12.14):** 3/3 tool calls, 0 clicks, 6 steps, 20 to 32 s. The skill was read first in every run.
@@ -181,10 +176,10 @@ Newest first. "Ours" means a change in this skill; "theirs" means a change in an
 | 2026-12-17 | ours | v0.2.2: skill description names Claude in Chrome and other browser tools, and says to load it next to another browser skill | Claude in Chrome: skill loaded 4/4 (was 1/2), site tools 4/4 |
 | 2026-12-15 | ours | v0.2.1: Chrome DevTools MCP starts with `--categoryExperimentalWebmcp`, and the skill uses its `list_webmcp_tools` / `execute_webmcp_tool` when present | Gemini 3/3 and Cursor 2/2 through the native tools |
 | 2026-12-15 | theirs | Chrome DevTools MCP 1.16.0 has WebMCP tools behind `--categoryExperimentalWebmcp`; with it, every navigation result lists the page's tools | Agents see page tools without running a script |
-| 2026-12-15 | theirs | Cursor CLI `-p` denies browser calls without `--force` | Headless Cursor needs `--force --approve-mcps` |
+| 2026-12-15 | theirs | Cursor CLI `-p` denies browser calls without an approval flag | Headless test setup in evals/HEADLESS.md |
 | 2026-12-15 | ours | v0.2: `window.toolManager` / `window.getTools()` support, the user's own request counts as confirmation, new `webmcp-chrome` plugin (skill plus browser), Gemini extension | One-line install proven for Claude Code, Copilot, Gemini and Cursor |
-| 2026-12-15 | theirs | OpenClaw 2026.12.11 requires `--accept-capabilities` for plugin installs | The old install line fails |
-| 2026-12-15 | theirs | Codex 0.177.4 `codex exec` cancels MCP tool calls without an approval setting | Headless Codex needs `default_tools_approval_mode = "approve"` |
+| 2026-12-15 | theirs | OpenClaw 2026.12.11 requires accepting a plugin's capabilities on install | The old install line fails |
+| 2026-12-15 | theirs | Codex 0.177.4 `codex exec` cancels MCP tool calls without an approval setting | Headless test setup in evals/HEADLESS.md |
 | 2026-12-14 | theirs | WebMCP spec #416 moves tool registration to `window.toolManager` (behind the `WebMCPv2` flag in Canary) | Covered by v0.2 |
 | 2026-12-14 | ours | v0.1.6: plain-text tool results are returned as results, not errors (#1) | |
 | 2026-12-03 | theirs | `@mcp-b/global` 7.0.0 drops `navigator.modelContext` | The skill checks `document.modelContext` first |

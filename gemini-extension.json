@@ -1,6 +1,6 @@
 {
   "name": "webmcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Use the WebMCP tools a web page offers instead of clicking. Brings the webmcp skill and Chrome DevTools MCP, which opens its own Chrome with WebMCP turned on.",
   "mcpServers": {
     "chrome-devtools": {
